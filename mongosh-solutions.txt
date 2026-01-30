@@ -1,0 +1,72 @@
+use assignment8
+
+db.createCollection("books", {
+  validator: {
+    $jsonSchema: {
+      required: ["title"],
+      properties: {
+        title: { bsonType: "string", minLength: 1 }
+      }
+    }
+  }
+})
+
+db.authors.insertOne({ name: "George Orwell" })
+
+db.createCollection("logs", { capped: true, size: 1024 * 1024 })
+
+db.books.createIndex({ title: 1 })
+
+db.books.insertOne({
+  title: "Future",
+  author: "Author A",
+  year: 2020,
+  genres: ["Science Fiction"]
+})
+
+db.books.insertMany([
+  { title: "Book1", year: 1995, genres: ["Drama"] },
+  { title: "Book2", year: 2005, genres: ["Science Fiction"] },
+  { title: "Book3", year: 2015, genres: ["Action"] }
+])
+
+db.logs.insertOne({ message: "New log" })
+
+db.books.updateOne({ title: "Future" }, { $set: { year: 2022 } })
+
+db.books.findOne({ title: "Brave New World" })
+
+db.books.find({ year: { $gte: 1990, $lte: 2010 } })
+
+db.books.find({ genres: "Science Fiction" })
+
+db.books.find().sort({ year: -1 }).skip(2).limit(3)
+
+db.books.find({ year: { $type: "int" } })
+
+db.books.find({ genres: { $nin: ["Horror", "Science Fiction"] } })
+
+db.books.deleteMany({ year: { $lt: 2000 } })
+
+db.books.aggregate([
+  { $match: { year: { $gt: 2000 } } },
+  { $sort: { year: -1 } }
+])
+
+db.books.aggregate([
+  { $match: { year: { $gt: 2000 } } },
+  { $project: { title: 1, author: 1, year: 1, _id: 0 } }
+])
+
+db.books.aggregate([{ $unwind: "$genres" }])
+
+db.books.aggregate([
+  {
+    $lookup: {
+      from: "logs",
+      localField: "_id",
+      foreignField: "_id",
+      as: "logs"
+    }
+  }
+])

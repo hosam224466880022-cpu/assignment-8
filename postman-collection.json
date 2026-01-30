@@ -1,0 +1,177 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-1234-assignment8",
+    "name": "Assignment 8 - MongoDB & Express",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Collections",
+      "item": [
+        {
+          "name": "Create Books Collection",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/collection/books"
+          }
+        },
+        {
+          "name": "Create Authors Collection",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/collection/authors"
+          }
+        },
+        {
+          "name": "Create Capped Logs Collection",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/collection/logs/capped"
+          }
+        },
+        {
+          "name": "Create Index on Books",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/collection/books/index"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Add Single Book",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Future\",\n  \"author\": \"John Doe\",\n  \"year\": 2020,\n  \"genres\": [\"Science Fiction\", \"Drama\"]\n}"
+            },
+            "url": "{{baseUrl}}/books"
+          }
+        },
+        {
+          "name": "Add Multiple Books",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "[\n  {\n    \"title\": \"Brave New World\",\n    \"author\": \"Aldous Huxley\",\n    \"year\": 1932,\n    \"genres\": [\"Science Fiction\"]\n  },\n  {\n    \"title\": \"Book 1995\",\n    \"author\": \"Author A\",\n    \"year\": 1995,\n    \"genres\": [\"Drama\"]\n  },\n  {\n    \"title\": \"Book 2005\",\n    \"author\": \"Author B\",\n    \"year\": 2005,\n    \"genres\": [\"Action\"]\n  }\n]"
+            },
+            "url": "{{baseUrl}}/books/batch"
+          }
+        },
+        {
+          "name": "Add Log",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"message\": \"Book inserted\"\n}"
+            },
+            "url": "{{baseUrl}}/books/logs"
+          }
+        },
+        {
+          "name": "Update Book Year",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/books/Future"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Queries",
+      "item": [
+        {
+          "name": "Find Book By Title",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/title?title=Brave New World"
+          }
+        },
+        {
+          "name": "Find Books Between Years",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/year?from=1990&to=2010"
+          }
+        },
+        {
+          "name": "Find Books By Genre",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/genre?genre=Science Fiction"
+          }
+        },
+        {
+          "name": "Skip And Limit",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/skip-limit"
+          }
+        },
+        {
+          "name": "Year Stored As Integer",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/year-integer"
+          }
+        },
+        {
+          "name": "Exclude Genres",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/exclude-genres"
+          }
+        },
+        {
+          "name": "Delete Books Before Year",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/books/before-year?year=2000"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Aggregation",
+      "item": [
+        {
+          "name": "Aggregate After 2000",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/aggregate1"
+          }
+        },
+        {
+          "name": "Aggregate Projection",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/aggregate2"
+          }
+        },
+        {
+          "name": "Aggregate Unwind Genres",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/aggregate3"
+          }
+        },
+        {
+          "name": "Aggregate Join Logs",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/books/aggregate4"
+          }
+        }
+      ]
+    }
+  ]
+}
